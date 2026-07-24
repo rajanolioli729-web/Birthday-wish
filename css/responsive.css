@@ -1,0 +1,711 @@
+/* ================================
+   RESPONSIVE.CSS — Responsive Design
+   Happy Birthday Kalpana 🎉
+   ================================
+   Table of Contents:
+   1. 4K Displays (2560px+)
+   2. Large Desktops (1440px)
+   3. Laptops (1024px)
+   4. Tablets (768px)
+   5. Large Phones (425px)
+   6. Medium Phones (375px)
+   7. Small Phones (320px)
+   8. Landscape Mode
+   9. Print Styles
+   ================================ */
+
+/* ================================
+   1. 4K DISPLAYS (2560px+)
+   ================================ */
+@media screen and (min-width: 2560px) {
+    .container {
+        max-width: 1600px;
+    }
+
+    .hero__title-line--1 {
+        font-size: 6rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 10rem;
+    }
+
+    .hero__subtitle {
+        font-size: var(--font-size-2xl);
+    }
+
+    .section__title {
+        font-size: 4rem;
+    }
+
+    .gallery__grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .wishes__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gifts__grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+
+    .message-card {
+        max-width: 900px;
+        padding: var(--space-3xl);
+    }
+
+    .message-card__paragraph {
+        font-size: var(--font-size-2xl);
+    }
+
+    .cake {
+        transform: scale(1.3);
+    }
+
+    .timeline {
+        max-width: 1000px;
+    }
+}
+
+/* ================================
+   2. LARGE DESKTOPS (1440px)
+   ================================ */
+@media screen and (min-width: 1440px) and (max-width: 2559px) {
+    .container {
+        max-width: 1200px;
+    }
+
+    .hero__title-line--1 {
+        font-size: 4.5rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 8rem;
+    }
+
+    .gallery__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .wishes__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gifts__grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* ================================
+   3. LAPTOPS (1024px)
+   ================================ */
+@media screen and (max-width: 1024px) {
+    .container {
+        max-width: 960px;
+        padding: 0 var(--space-lg);
+    }
+
+    .hero__title-line--1 {
+        font-size: 3.5rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 5.5rem;
+    }
+
+    .hero__subtitle {
+        font-size: var(--font-size-base);
+    }
+
+    .section__title {
+        font-size: var(--font-size-3xl);
+    }
+
+    .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .wishes__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gifts__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .timeline::before {
+        left: 30px;
+    }
+
+    .timeline__item,
+    .timeline__item:nth-child(even) {
+        flex-direction: row;
+        padding-left: 60px;
+    }
+
+    .timeline__dot {
+        left: 30px;
+    }
+
+    .timeline__content {
+        width: 100%;
+    }
+
+    .back-to-top {
+        bottom: var(--space-lg);
+        right: var(--space-lg);
+    }
+
+    .fab {
+        bottom: var(--space-lg);
+        right: calc(var(--space-lg) + 56px);
+    }
+
+    .music-player {
+        bottom: var(--space-lg);
+        left: var(--space-lg);
+    }
+}
+
+/* ================================
+   4. TABLETS (768px)
+   ================================ */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 0 var(--space-md);
+    }
+
+    .hero__title-line--1 {
+        font-size: 2.5rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 3.5rem;
+        letter-spacing: 2px;
+    }
+
+    .hero__subtitle {
+        font-size: var(--font-size-sm);
+    }
+
+    .hero__subtitle br.hero__br {
+        display: none;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+    .section__title {
+        font-size: var(--font-size-2xl);
+    }
+
+    .section__text {
+        font-size: var(--font-size-base);
+    }
+
+    .gallery__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-sm);
+    }
+
+    .gallery__item {
+        aspect-ratio: 1 !important;
+    }
+
+    .wishes__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+    }
+
+    .gifts__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+
+    .message-card {
+        padding: var(--space-lg);
+    }
+
+    .message-card__paragraph {
+        font-size: var(--font-size-lg);
+    }
+
+    .cake {
+        transform: scale(0.85);
+    }
+
+    .cake__plate {
+        width: 280px;
+    }
+
+    .cake__layer--1 { width: 240px; }
+    .cake__layer--2 { width: 220px; }
+    .cake__layer--3 { width: 200px; }
+
+    .music-player__controls {
+        min-width: 240px;
+        right: 0;
+        left: auto;
+    }
+
+    .theme-toggle {
+        top: var(--space-md);
+        right: var(--space-md);
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .lightbox__nav {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+    }
+
+    .lightbox__nav--prev { left: var(--space-sm); }
+    .lightbox__nav--next { right: var(--space-sm); }
+
+    .footer__name {
+        font-size: var(--font-size-base);
+    }
+
+    .preloader__progress {
+        width: 160px;
+    }
+}
+
+/* ================================
+   5. LARGE PHONES (425px)
+   ================================ */
+@media screen and (max-width: 425px) {
+    .hero__title-line--1 {
+        font-size: 2rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 2.8rem;
+    }
+
+    .hero__badge {
+        padding: var(--space-xs) var(--space-md);
+    }
+
+    .hero__badge-text {
+        font-size: var(--font-size-xs);
+    }
+
+    .section__title {
+        font-size: var(--font-size-xl);
+    }
+
+    .gallery__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .gifts__grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+    }
+
+    .gift-box {
+        height: 160px;
+    }
+
+    .gift-box__lid {
+        width: 60%;
+        left: 20%;
+    }
+
+    .gift-box__body {
+        width: 60%;
+        left: 20%;
+    }
+
+    .cake {
+        transform: scale(0.7);
+    }
+
+    .message-card__paragraph {
+        font-size: var(--font-size-base);
+    }
+
+    .music-player__controls {
+        min-width: 200px;
+        padding: var(--space-md);
+    }
+
+    .music-player__buttons {
+        gap: var(--space-sm);
+    }
+
+    .music-player__btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.8rem;
+    }
+
+    .music-player__btn--play {
+        width: 38px;
+        height: 38px;
+    }
+
+    .fab__menu {
+        right: 0;
+    }
+
+    .fab__item {
+        font-size: var(--font-size-xs);
+        padding: 6px 12px;
+    }
+
+    .back-to-top {
+        width: 40px;
+        height: 40px;
+        bottom: var(--space-md);
+        right: var(--space-md);
+    }
+
+    .back-to-top svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .footer {
+        padding: var(--space-2xl) 0;
+    }
+
+    .footer__text {
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* ================================
+   6. MEDIUM PHONES (375px)
+   ================================ */
+@media screen and (max-width: 375px) {
+    .hero__title-line--1 {
+        font-size: 1.8rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 2.4rem;
+    }
+
+    .hero__subtitle {
+        font-size: 0.8rem;
+    }
+
+    .btn {
+        padding: 14px 28px;
+        font-size: var(--font-size-sm);
+        max-width: 240px;
+    }
+
+    .section__title {
+        font-size: var(--font-size-lg);
+    }
+
+    .gallery__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+    }
+
+    .gifts__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+    }
+
+    .gift-box {
+        height: 140px;
+    }
+
+    .cake {
+        transform: scale(0.6);
+    }
+
+    .cake__instruction {
+        font-size: var(--font-size-xs);
+    }
+
+    .message-card {
+        padding: var(--space-md);
+    }
+
+    .message-card__paragraph {
+        font-size: var(--font-size-sm);
+    }
+
+    .wish-card {
+        padding: var(--space-lg);
+    }
+
+    .wish-card__title {
+        font-size: var(--font-size-lg);
+    }
+
+    .music-player__toggle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .music-player__controls {
+        min-width: 180px;
+    }
+
+    .fab__trigger {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .fab {
+        right: calc(var(--space-md) + 48px);
+    }
+}
+
+/* ================================
+   7. SMALL PHONES (320px)
+   ================================ */
+@media screen and (max-width: 320px) {
+    .hero__title-line--1 {
+        font-size: 1.5rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 2rem;
+    }
+
+    .hero__subtitle {
+        font-size: 0.75rem;
+    }
+
+    .btn {
+        padding: 12px 24px;
+        font-size: var(--font-size-xs);
+        max-width: 200px;
+    }
+
+    .section__title {
+        font-size: var(--font-size-base);
+    }
+
+    .gallery__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 4px;
+    }
+
+    .gifts__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-sm);
+    }
+
+    .gift-box {
+        height: 120px;
+    }
+
+    .gift-box__reveal-icon {
+        font-size: 1.8rem;
+    }
+
+    .gift-box__reveal-text {
+        font-size: 0.65rem;
+    }
+
+    .cake {
+        transform: scale(0.5);
+    }
+
+    .message-card__paragraph {
+        font-size: var(--font-size-sm);
+    }
+
+    .music-player__controls {
+        min-width: 160px;
+        padding: var(--space-sm);
+    }
+
+    .music-player__title {
+        font-size: var(--font-size-xs);
+    }
+
+    .music-player__artist {
+        font-size: 0.65rem;
+    }
+
+    .music-player__btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+
+    .music-player__btn--play {
+        width: 34px;
+        height: 34px;
+    }
+
+    .music-player__volume-slider {
+        max-width: 100px;
+    }
+
+    .fab__item-label {
+        display: none;
+    }
+
+    .footer__name {
+        font-size: var(--font-size-sm);
+    }
+
+    .footer__text {
+        font-size: var(--font-size-xs);
+    }
+}
+
+/* ================================
+   8. LANDSCAPE MODE
+   ================================ */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        min-height: 120vh;
+    }
+
+    .hero__title-line--1 {
+        font-size: 2rem;
+    }
+
+    .hero__title-line--2 {
+        font-size: 3rem;
+    }
+
+    .hero__subtitle {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--space-lg);
+    }
+
+    .hero__badge {
+        margin-bottom: var(--space-md);
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+    .balloon {
+        font-size: 1.5rem;
+    }
+
+    .celebration {
+        min-height: auto;
+        padding: var(--space-3xl) 0;
+    }
+
+    .cake {
+        transform: scale(0.6);
+    }
+}
+
+/* ================================
+   9. PRINT STYLES
+   ================================ */
+@media print {
+    .preloader,
+    .cursor,
+    .progress-bar,
+    .back-to-top,
+    .theme-toggle,
+    .scroll-indicator,
+    .fab,
+    .music-player,
+    .confetti-canvas,
+    .fireworks-container,
+    .floating-hearts,
+    .balloons,
+    .hero__bg,
+    .hero__particles,
+    .hero__stars,
+    .hero__sparkles,
+    .hero__clouds {
+        display: none !important;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: var(--space-3xl) 0;
+        background: #fff !important;
+    }
+
+    .hero__title-line {
+        -webkit-text-fill-color: initial;
+        color: #333;
+    }
+
+    .hero__subtitle {
+        color: #666;
+    }
+
+    .btn {
+        display: none;
+    }
+
+    .section__title {
+        -webkit-text-fill-color: initial;
+        color: #e8355e;
+    }
+
+    .message-card__paragraph {
+        opacity: 1 !important;
+        transform: none !important;
+        color: #333;
+    }
+
+    .gallery__item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .wish-card,
+    .message-card,
+    .timeline__content {
+        border: 1px solid #ddd;
+        background: #fafafa;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .footer {
+        border-top: 1px solid #ddd;
+    }
+
+    .footer__name,
+    .footer__text,
+    .footer__date {
+        color: #333;
+    }
+
+    * {
+        background: transparent !important;
+    }
+
+    body {
+        background: #fff !important;
+        animation: none !important;
+    }
+
+    @page {
+        margin: 2cm;
+    }
+}

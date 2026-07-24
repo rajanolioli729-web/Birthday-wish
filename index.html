@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ================================
+    METADATA
+    ================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Happy Birthday Kalpana - A beautiful birthday celebration website filled with love, joy and beautiful memories.">
+    <meta name="keywords" content="birthday, happy birthday, kalpana, celebration, sister, birthday wishes">
+    <meta name="author" content="Big Brother">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="🎉 Happy Birthday Kalpana">
+    <meta property="og:description" content="A beautiful birthday celebration for the most wonderful little sister.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourusername.github.io/birthday-kalpana">
+    <meta property="og:image" content="https://yourusername.github.io/birthday-kalpana/assets/images/og-image.jpg">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="🎉 Happy Birthday Kalpana">
+    <meta name="twitter:description" content="A beautiful birthday celebration for the most wonderful little sister.">
+    <meta name="twitter:image" content="https://yourusername.github.io/birthday-kalpana/assets/images/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "Happy Birthday Kalpana",
+        "description": "Birthday celebration for Kalpana",
+        "startDate": "Shrawan 11",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled"
+    }
+    </script>
+
+    <title>🎉 Happy Birthday Kalpana</title>
+</head>
+<body>
+
+    <!-- ================================
+    PRELOADER
+    ================================ -->
+    <div id="preloader" class="preloader" role="status" aria-label="Loading">
+        <div class="preloader__content">
+            <div class="preloader__spinner"></div>
+            <div class="preloader__text">
+                <span class="preloader__name">✨ Loading Magic ✨</span>
+                <div class="preloader__progress">
+                    <div class="preloader__bar" id="preloaderBar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================
+    CUSTOM CURSOR
+    ================================ -->
+    <div class="cursor cursor--dot" id="cursorDot"></div>
+    <div class="cursor cursor--ring" id="cursorRing"></div>
+
+    <!-- ================================
+    SCROLL PROGRESS BAR
+    ================================ -->
+    <div class="progress-bar" id="progressBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar__fill" id="progressBarFill"></div>
+    </div>
+
+    <!-- ================================
+    FLOATING ACTION BUTTON
+    ================================ -->
+    <div class="fab" id="fab" role="button" tabindex="0" aria-label="Quick actions menu">
+        <button class="fab__trigger" id="fabTrigger" aria-label="Toggle quick actions">
+            <span class="fab__icon">🎯</span>
+        </button>
+        <div class="fab__menu" id="fabMenu">
+            <button class="fab__item" data-target="hero" aria-label="Go to top">
+                <span class="fab__item-icon">🏠</span>
+                <span class="fab__item-label">Top</span>
+            </button>
+            <button class="fab__item" data-target="gallery" aria-label="Go to gallery">
+                <span class="fab__item-icon">📸</span>
+                <span class="fab__item-label">Gallery</span>
+            </button>
+            <button class="fab__item" data-target="cake" aria-label="Go to cake">
+                <span class="fab__item-icon">🎂</span>
+                <span class="fab__item-label">Cake</span>
+            </button>
+            <button class="fab__item" data-target="message" aria-label="Go to message">
+                <span class="fab__item-icon">💌</span>
+                <span class="fab__item-label">Message</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ================================
+    BACK TO TOP
+    ================================ -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" tabindex="0">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- ================================
+    DARK/LIGHT TOGGLE
+    ================================ -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" tabindex="0">
+        <span class="theme-toggle__icon theme-toggle__icon--sun">☀️</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon">🌙</span>
+    </button>
+
+    <!-- ================================
+    HERO SECTION
+    ================================ -->
+    <section id="hero" class="hero" aria-label="Hero section">
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" id="scrollIndicator" aria-hidden="true">
+            <span class="scroll-indicator__text">Scroll to explore</span>
+            <div class="scroll-indicator__mouse">
+                <div class="scroll-indicator__wheel"></div>
+            </div>
+        </div>
+        <!-- Animated Background Layers -->
+        <div class="hero__bg">
+            <div class="hero__aurora" id="aurora"></div>
+            <div class="hero__gradient"></div>
+            <div class="hero__particles" id="particles"></div>
+            <div class="hero__stars" id="stars"></div>
+            <div class="hero__sparkles" id="sparkles"></div>
+            <div class="hero__clouds">
+                <div class="cloud cloud--1"></div>
+                <div class="cloud cloud--2"></div>
+                <div class="cloud cloud--3"></div>
+            </div>
+        </div>
+
+        <!-- Floating Balloons -->
+        <div class="balloons" id="balloons" aria-hidden="true">
+            <div class="balloon balloon--1">🎈</div>
+            <div class="balloon balloon--2">🎈</div>
+            <div class="balloon balloon--3">🎈</div>
+            <div class="balloon balloon--4">🎈</div>
+            <div class="balloon balloon--5">🎈</div>
+            <div class="balloon balloon--6">🎈</div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero__content">
+            <div class="hero__badge" data-animate="fade-up">
+                <span class="hero__badge-icon">🎂</span>
+                <span class="hero__badge-text">Shrawan 11</span>
+            </div>
+
+            <h1 class="hero__title" data-animate="fade-up">
+                <span class="hero__title-line hero__title-line--1">Happy Birthday</span>
+                <span class="hero__title-line hero__title-line--2">Kalpana</span>
+            </h1>
+
+            <p class="hero__subtitle" data-animate="fade-up">
+                Happy Birthday to the most wonderful little sister.<br>
+                May your life always be filled with love, happiness,<br class="hero__br">
+                success and beautiful memories.
+            </p>
+
+            <div class="hero__actions" data-animate="fade-up">
+                <button class="btn btn--primary btn--celebrate" id="celebrateBtn" aria-label="Celebrate now">
+                    <span class="btn__text">Celebrate Now</span>
+                    <span class="btn__icon">🎉</span>
+                    <span class="btn__ripple" aria-hidden="true"></span>
+                </button>
+                <button class="btn btn--outline btn--explore" id="exploreBtn" aria-label="Explore the experience">
+                    <span class="btn__text">Explore</span>
+                    <span class="btn__icon">✨</span>
+                    <span class="btn__ripple" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    CELEBRATION SECTION (hidden initially)
+    ================================ -->
+    <section id="celebration" class="celebration" aria-label="Celebration section" style="display: none;">
+        <div class="celebration__container">
+            <div class="celebration__header" data-animate="fade-up">
+                <h2 class="celebration__title">🎊 Let's Celebrate! 🎊</h2>
+                <p class="celebration__text">Happy Birthday, dear sister! You deserve all the joy in the world.</p>
+            </div>
+
+            <!-- Confetti Canvas -->
+            <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+            <!-- Fireworks Container -->
+            <div id="fireworksContainer" class="fireworks-container"></div>
+
+            <!-- Floating Hearts -->
+            <div id="floatingHearts" class="floating-hearts"></div>
+
+            <!-- Cake Section -->
+            <div id="cake" class="cake-section" data-animate="fade-up">
+                <h3 class="section__subtitle">🎂 Birthday Cake</h3>
+                <div class="cake">
+                    <!-- Cake Plate -->
+                    <div class="cake__plate"></div>
+
+                    <!-- Cake Base -->
+                    <div class="cake__base">
+                        <div class="cake__layer cake__layer--1">
+                            <div class="cake__frosting"></div>
+                            <div class="cake__sprinkles">
+                                <span class="sprinkle sprinkle--1"></span>
+                                <span class="sprinkle sprinkle--2"></span>
+                                <span class="sprinkle sprinkle--3"></span>
+                                <span class="sprinkle sprinkle--4"></span>
+                                <span class="sprinkle sprinkle--5"></span>
+                                <span class="sprinkle sprinkle--6"></span>
+                                <span class="sprinkle sprinkle--7"></span>
+                                <span class="sprinkle sprinkle--8"></span>
+                            </div>
+                        </div>
+                        <div class="cake__layer cake__layer--2"></div>
+                        <div class="cake__layer cake__layer--3"></div>
+                    </div>
+
+                    <!-- Candles -->
+                    <div class="cake__candles" id="candles">
+                        <div class="candle" data-index="0" tabindex="0" role="button" aria-label="Blow out candle 1">
+                            <div class="candle__body"></div>
+                            <div class="candle__wick"></div>
+                            <div class="candle__flame" id="flame0">
+                                <div class="flame__inner"></div>
+                                <div class="flame__outer"></div>
+                            </div>
+                            <div class="candle__smoke" id="smoke0"></div>
+                        </div>
+                        <div class="candle" data-index="1" tabindex="0" role="button" aria-label="Blow out candle 2">
+                            <div class="candle__body"></div>
+                            <div class="candle__wick"></div>
+                            <div class="candle__flame" id="flame1">
+                                <div class="flame__inner"></div>
+                                <div class="flame__outer"></div>
+                            </div>
+                            <div class="candle__smoke" id="smoke1"></div>
+                        </div>
+                        <div class="candle" data-index="2" tabindex="0" role="button" aria-label="Blow out candle 3">
+                            <div class="candle__body"></div>
+                            <div class="candle__wick"></div>
+                            <div class="candle__flame" id="flame2">
+                                <div class="flame__inner"></div>
+                                <div class="flame__outer"></div>
+                            </div>
+                            <div class="candle__smoke" id="smoke2"></div>
+                        </div>
+                        <div class="candle" data-index="3" tabindex="0" role="button" aria-label="Blow out candle 4">
+                            <div class="candle__body"></div>
+                            <div class="candle__wick"></div>
+                            <div class="candle__flame" id="flame3">
+                                <div class="flame__inner"></div>
+                                <div class="flame__outer"></div>
+                            </div>
+                            <div class="candle__smoke" id="smoke3"></div>
+                        </div>
+                        <div class="candle" data-index="4" tabindex="0" role="button" aria-label="Blow out candle 5">
+                            <div class="candle__body"></div>
+                            <div class="candle__wick"></div>
+                            <div class="candle__flame" id="flame4">
+                                <div class="flame__inner"></div>
+                                <div class="flame__outer"></div>
+                            </div>
+                            <div class="candle__smoke" id="smoke4"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="cake__instruction">✨ Click on a candle to blow it out! ✨</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    MESSAGE SECTION
+    ================================ -->
+    <section id="message" class="message-section" aria-label="Birthday message section">
+        <div class="container">
+            <h2 class="section__title" data-animate="fade-up">💌 A Special Message 💌</h2>
+            <div class="message-card glass-card" data-animate="fade-up">
+                <div class="message-card__header">
+                    <span class="message-card__icon">💖</span>
+                </div>
+                <div class="message-card__body">
+                    <p class="message-card__paragraph" data-paragraph="0">Dear Kalpana,</p>
+                    <p class="message-card__paragraph" data-paragraph="1">Happy Birthday to the sweetest little sister.</p>
+                    <p class="message-card__paragraph" data-paragraph="2">You bring happiness wherever you go.</p>
+                    <p class="message-card__paragraph" data-paragraph="3">May every dream you have come true.</p>
+                    <p class="message-card__paragraph" data-paragraph="4">May God bless you with good health, success, endless joy and beautiful memories.</p>
+                    <p class="message-card__paragraph" data-paragraph="5">Keep smiling.</p>
+                    <p class="message-card__paragraph" data-paragraph="6">Keep shining.</p>
+                    <p class="message-card__paragraph" data-paragraph="7">Never stop dreaming.</p>
+                    <p class="message-card__paragraph" data-paragraph="8">Happy Birthday ❤️</p>
+                    <p class="message-card__paragraph message-card__paragraph--signature" data-paragraph="9">Your Loving Big Brother.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    PHOTO GALLERY
+    ================================ -->
+    <section id="gallery" class="gallery-section" aria-label="Photo gallery section">
+        <div class="container">
+            <h2 class="section__title" data-animate="fade-up">📸 Beautiful Memories 📸</h2>
+            <p class="section__text" data-animate="fade-up">Some of the most precious moments captured.</p>
+
+            <div class="gallery__grid" id="galleryGrid">
+                <!-- Gallery items will be populated by JavaScript -->
+            </div>
+
+            <!-- Lightbox -->
+            <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+                <button class="lightbox__close" id="lightboxClose" aria-label="Close lightbox">✕</button>
+                <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">‹</button>
+                <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">›</button>
+                <div class="lightbox__content">
+                    <img class="lightbox__image" id="lightboxImage" src="" alt="Gallery image">
+                    <div class="lightbox__caption" id="lightboxCaption"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    MEMORIES TIMELINE
+    ================================ -->
+    <section id="timeline" class="timeline-section" aria-label="Memories timeline section">
+        <div class="container">
+            <h2 class="section__title" data-animate="fade-up">🌟 Our Journey 🌟</h2>
+            <p class="section__text" data-animate="fade-up">Through the years, memories we cherish forever.</p>
+
+            <div class="timeline" id="timelineContainer">
+                <!-- Timeline items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    WISH CARDS
+    ================================ -->
+    <section id="wishes" class="wishes-section" aria-label="Birthday wishes section">
+        <div class="container">
+            <h2 class="section__title" data-animate="fade-up">✨ Birthday Wishes ✨</h2>
+            <p class="section__text" data-animate="fade-up">A few special wishes for your special day.</p>
+
+            <div class="wishes__grid" id="wishesGrid">
+                <div class="wish-card" data-tilt data-animate="fade-up">
+                    <div class="wish-card__icon">😊</div>
+                    <h3 class="wish-card__title">Stay Happy</h3>
+                    <p class="wish-card__text">May your heart always be filled with joy and laughter.</p>
+                </div>
+                <div class="wish-card" data-tilt data-animate="fade-up">
+                    <div class="wish-card__icon">🌟</div>
+                    <h3 class="wish-card__title">Dream Big</h3>
+                    <p class="wish-card__text">May you achieve everything you've ever dreamed of.</p>
+                </div>
+                <div class="wish-card" data-tilt data-animate="fade-up">
+                    <div class="wish-card__icon">💪</div>
+                    <h3 class="wish-card__title">Keep Smiling</h3>
+                    <p class="wish-card__text">Your smile lights up the world around you.</p>
+                </div>
+                <div class="wish-card" data-tilt data-animate="fade-up">
+                    <div class="wish-card__icon">🔥</div>
+                    <h3 class="wish-card__title">Never Give Up</h3>
+                    <p class="wish-card__text">You are stronger than you know, braver than you believe.</p>
+                </div>
+                <div class="wish-card" data-tilt data-animate="fade-up">
+                    <div class="wish-card__icon">✨</div>
+                    <h3 class="wish-card__title">Shine Bright</h3>
+                    <p class="wish-card__text">You are a star, let your light shine brilliantly.</p>
+                </div>
+                <div class="wish-card" data-tilt data-animate="fade-up">
+                    <div class="wish-card__icon">👑</div>
+                    <h3 class="wish-card__title">Best Sister Ever</h3>
+                    <p class="wish-card__text">There's no one quite like you. You are truly special.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    GIFTS SECTION
+    ================================ -->
+    <section id="gifts" class="gifts-section" aria-label="Gifts section">
+        <div class="container">
+            <h2 class="section__title" data-animate="fade-up">🎁 Special Gifts 🎁</h2>
+            <p class="section__text" data-animate="fade-up">Click the boxes to reveal your gifts!</p>
+
+            <div class="gifts__grid" id="giftsGrid">
+                <div class="gift-box" data-gift="love" data-animate="scale">
+                    <div class="gift-box__lid"></div>
+                    <div class="gift-box__body">
+                        <div class="gift-box__ribbon"></div>
+                        <div class="gift-box__bow"></div>
+                    </div>
+                    <div class="gift-box__reveal">
+                        <span class="gift-box__reveal-icon">❤️</span>
+                        <span class="gift-box__reveal-text">Love</span>
+                    </div>
+                    <span class="gift-box__label">Open Me!</span>
+                </div>
+                <div class="gift-box" data-gift="happiness" data-animate="scale">
+                    <div class="gift-box__lid"></div>
+                    <div class="gift-box__body">
+                        <div class="gift-box__ribbon"></div>
+                        <div class="gift-box__bow"></div>
+                    </div>
+                    <div class="gift-box__reveal">
+                        <span class="gift-box__reveal-icon">😊</span>
+                        <span class="gift-box__reveal-text">Happiness</span>
+                    </div>
+                    <span class="gift-box__label">Open Me!</span>
+                </div>
+                <div class="gift-box" data-gift="peace" data-animate="scale">
+                    <div class="gift-box__lid"></div>
+                    <div class="gift-box__body">
+                        <div class="gift-box__ribbon"></div>
+                        <div class="gift-box__bow"></div>
+                    </div>
+                    <div class="gift-box__reveal">
+                        <span class="gift-box__reveal-icon">🌸</span>
+                        <span class="gift-box__reveal-text">Peace</span>
+                    </div>
+                    <span class="gift-box__label">Open Me!</span>
+                </div>
+                <div class="gift-box" data-gift="success" data-animate="scale">
+                    <div class="gift-box__lid"></div>
+                    <div class="gift-box__body">
+                        <div class="gift-box__ribbon"></div>
+                        <div class="gift-box__bow"></div>
+                    </div>
+                    <div class="gift-box__reveal">
+                        <span class="gift-box__reveal-icon">🌟</span>
+                        <span class="gift-box__reveal-text">Success</span>
+                    </div>
+                    <span class="gift-box__label">Open Me!</span>
+                </div>
+                <div class="gift-box" data-gift="health" data-animate="scale">
+                    <div class="gift-box__lid"></div>
+                    <div class="gift-box__body">
+                        <div class="gift-box__ribbon"></div>
+                        <div class="gift-box__bow"></div>
+                    </div>
+                    <div class="gift-box__reveal">
+                        <span class="gift-box__reveal-icon">💖</span>
+                        <span class="gift-box__reveal-text">Good Health</span>
+                    </div>
+                    <span class="gift-box__label">Open Me!</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    MUSIC PLAYER
+    ================================ -->
+    <div class="music-player" id="musicPlayer" role="region" aria-label="Music player">
+        <button class="music-player__toggle" id="musicToggle" aria-label="Toggle music player">
+            <span class="music-player__toggle-icon">🎵</span>
+        </button>
+        <div class="music-player__controls" id="musicControls">
+            <div class="music-player__info">
+                <span class="music-player__title">Birthday Song</span>
+                <span class="music-player__artist">For Kalpana</span>
+            </div>
+            <div class="music-player__progress">
+                <div class="music-player__progress-bar" id="musicProgress">
+                    <div class="music-player__progress-fill" id="musicProgressFill"></div>
+                </div>
+                <div class="music-player__time">
+                    <span id="musicCurrentTime">0:00</span>
+                    <span id="musicDuration">0:00</span>
+                </div>
+            </div>
+            <div class="music-player__buttons">
+                <button class="music-player__btn" id="musicPrev" aria-label="Previous track">⏮</button>
+                <button class="music-player__btn music-player__btn--play" id="musicPlay" aria-label="Play or pause music">
+                    <span class="play-icon">▶</span>
+                    <span class="pause-icon" style="display:none;">⏸</span>
+                </button>
+                <button class="music-player__btn" id="musicNext" aria-label="Next track">⏭</button>
+                <button class="music-player__btn" id="musicMute" aria-label="Mute or unmute">🔊</button>
+            </div>
+            <div class="music-player__volume">
+                <input type="range" class="music-player__volume-slider" id="musicVolume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================
+    FOOTER
+    ================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__logo">
+                    <span class="footer__icon">🎉</span>
+                    <span class="footer__name">Happy Birthday Kalpana</span>
+                </div>
+                <p class="footer__text">Made with <span class="footer__heart">❤️</span> by Big Brother</p>
+                <p class="footer__date">Shrawan 11</p>
+                <div class="footer__stars">
+                    <span>✨</span>
+                    <span>✨</span>
+                    <span>✨</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================
+    SCRIPTS
+    ================================ -->
+    <script src="js/animations.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
