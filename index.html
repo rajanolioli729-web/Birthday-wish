@@ -107,6 +107,10 @@
                 <span class="fab__item-icon">💌</span>
                 <span class="fab__item-label">Message</span>
             </button>
+            <button class="fab__item" data-target="music" aria-label="Go to music">
+                <span class="fab__item-icon">🎵</span>
+                <span class="fab__item-label">Music</span>
+            </button>
         </div>
     </div>
 
@@ -476,7 +480,44 @@
     </section>
 
     <!-- ================================
-    MUSIC PLAYER
+    MUSIC SECTION
+    ================================ -->
+    <section id="music" class="music-section" aria-label="Birthday music section">
+        <div class="container">
+            <h2 class="section__title" data-animate="fade-up">🎵 Birthday Music 🎵</h2>
+            <p class="section__text" data-animate="fade-up">Click play to enjoy the birthday songs!</p>
+            <div class="music-section__player glass-card" data-animate="fade-up">
+                <div class="music-section__info">
+                    <span class="music-section__title" id="musicSectionTitle">Birthday Song 1</span>
+                    <span class="music-section__artist" id="musicSectionArtist">For Kalpana</span>
+                </div>
+                <div class="music-section__progress">
+                    <div class="music-section__progress-bar" id="musicSectionProgress">
+                        <div class="music-section__progress-fill" id="musicSectionProgressFill"></div>
+                    </div>
+                    <div class="music-section__time">
+                        <span id="musicSectionCurrentTime">0:00</span>
+                        <span id="musicSectionDuration">0:00</span>
+                    </div>
+                </div>
+                <div class="music-section__buttons">
+                    <button class="music-section__btn" id="musicSectionPrev" aria-label="Previous track">⏮</button>
+                    <button class="music-section__btn music-section__btn--play" id="musicSectionPlay" aria-label="Play or pause music">
+                        <span class="play-icon">▶</span>
+                        <span class="pause-icon" style="display:none;">⏸</span>
+                    </button>
+                    <button class="music-section__btn" id="musicSectionNext" aria-label="Next track">⏭</button>
+                    <button class="music-section__btn" id="musicSectionMute" aria-label="Mute or unmute">🔊</button>
+                </div>
+                <div class="music-section__volume">
+                    <input type="range" class="music-section__volume-slider" id="musicSectionVolume" min="0" max="1" step="0.01" value="0.7" aria-label="Volume">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================
+    FLOATING MUSIC PLAYER (fixed bottom)
     ================================ -->
     <div class="music-player" id="musicPlayer" role="region" aria-label="Music player">
         <button class="music-player__toggle" id="musicToggle" aria-label="Toggle music player">

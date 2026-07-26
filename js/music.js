@@ -44,13 +44,17 @@ const MusicPlayer = (() => {
             this.hasInteracted = false;
             this.trackIndex = 0;
 
-            // Track list - Replace these with your own audio files
-            // Place your music files in /assets/music/ folder
+            // Track list - Using MP4 video files as audio sources
             this.tracks = [
                 {
-                    src: 'assets/music/birthday-song.mp3',
-                    title: 'Happy Birthday',
-                    artist: 'Celebration'
+                    src: 'assets/music/WhatsApp Video 2026-07-25 at 11.01.45.mp4',
+                    title: 'Birthday Song 1',
+                    artist: 'For Kalpana'
+                },
+                {
+                    src: 'assets/music/WhatsApp Video 2026-07-25 at 11.01.46.mp4',
+                    title: 'Birthday Song 2',
+                    artist: 'For Kalpana'
                 }
             ];
 
@@ -78,12 +82,46 @@ const MusicPlayer = (() => {
             if (this.volumeSlider) {
                 this.volumeSlider.addEventListener('input', (e) => {
                     this.audio.volume = parseFloat(e.target.value);
+                    if (this.sectionVolume) this.sectionVolume.value = e.target.value;
                     if (this.audio.volume === 0) {
                         this.muteBtn.textContent = '🔇';
+                        if (this.sectionMute) this.sectionMute.textContent = '🔇';
                     } else {
                         this.muteBtn.textContent = '🔊';
+                        if (this.sectionMute) this.sectionMute.textContent = '🔊';
                     }
                 });
+            }
+
+            // Section elements (in-page music player)
+            this.sectionPlay = document.getElementById('musicSectionPlay');
+            this.sectionPrev = document.getElementById('musicSectionPrev');
+            this.sectionNext = document.getElementById('musicSectionNext');
+            this.sectionMute = document.getElementById('musicSectionMute');
+            this.sectionVolume = document.getElementById('musicSectionVolume');
+            this.sectionProgress = document.getElementById('musicSectionProgress');
+            this.sectionProgressFill = document.getElementById('musicSectionProgressFill');
+            this.sectionCurrentTime = document.getElementById('musicSectionCurrentTime');
+            this.sectionDuration = document.getElementById('musicSectionDuration');
+            this.sectionTitle = document.getElementById('musicSectionTitle');
+            this.sectionArtist = document.getElementById('musicSectionArtist');
+
+            // Prev/Next buttons
+            const prevBtn = document.getElementById('musicPrev');
+            const nextBtn = document.getElementById('musicNext');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => this.prev());
+            }
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => this.next());
+            }
+
+            // Section prev/next
+            if (this.sectionPrev) {
+                this.sectionPrev.addEventListener('click', () => this.prev());
+            }
+            if (this.sectionNext) {
+                this.sectionNext.addEventListener('click', () => this.next());
             }
 
             if (this.progressBar) {
@@ -91,6 +129,39 @@ const MusicPlayer = (() => {
                     const rect = this.progressBar.getBoundingClientRect();
                     const percent = (e.clientX - rect.left) / rect.width;
                     this.audio.currentTime = percent * this.audio.duration;
+                });
+            }
+
+            // Section progress bar click
+            if (this.sectionProgress) {
+                this.sectionProgress.addEventListener('click', (e) => {
+                    const rect = this.sectionProgress.getBoundingClientRect();
+                    const percent = (e.clientX - rect.left) / rect.width;
+                    this.audio.currentTime = percent * this.audio.duration;
+                });
+            }
+
+            // Section play button
+            if (this.sectionPlay) {
+                this.sectionPlay.addEventListener('click', () => this.togglePlay());
+            }
+
+            // Section mute button
+            if (this.sectionMute) {
+                this.sectionMute.addEventListener('click', () => this.toggleMute());
+            }
+
+            // Section volume slider
+            if (this.sectionVolume) {
+                this.sectionVolume.addEventListener('input', (e) => {
+                    this.audio.volume = parseFloat(e.target.value);
+                    if (this.audio.volume === 0) {
+                        if (this.sectionMute) this.sectionMute.textContent = '🔇';
+                        if (this.muteBtn) this.muteBtn.textContent = '🔇';
+                    } else {
+                        if (this.sectionMute) this.sectionMute.textContent = '🔊';
+                        if (this.muteBtn) this.muteBtn.textContent = '🔊';
+                    }
                 });
             }
 
@@ -131,6 +202,8 @@ const MusicPlayer = (() => {
 
             if (this.titleEl) this.titleEl.textContent = track.title;
             if (this.artistEl) this.artistEl.textContent = track.artist;
+            if (this.sectionTitle) this.sectionTitle.textContent = track.title;
+            if (this.sectionArtist) this.sectionArtist.textContent = track.artist;
         }
 
         toggleControls() {
@@ -154,10 +227,18 @@ const MusicPlayer = (() => {
 
             this.audio.play().then(() => {
                 this.isPlaying = true;
+                // Floating player icons
                 if (this.playIcon) this.playIcon.style.display = 'none';
                 if (this.pauseIcon) this.pauseIcon.style.display = 'inline';
                 this.toggle.classList.add('playing');
                 this.toggle.classList.add('active');
+                // Section player icons
+                if (this.sectionPlay) {
+                    const secPlayIcon = this.sectionPlay.querySelector('.play-icon');
+                    const secPauseIcon = this.sectionPlay.querySelector('.pause-icon');
+                    if (secPlayIcon) secPlayIcon.style.display = 'none';
+                    if (secPauseIcon) secPauseIcon.style.display = 'inline';
+                }
             }).catch(err => {
                 console.warn('Music playback requires user interaction:', err);
             });
@@ -166,15 +247,25 @@ const MusicPlayer = (() => {
         pause() {
             this.audio.pause();
             this.isPlaying = false;
+            // Floating player icons
             if (this.playIcon) this.playIcon.style.display = 'inline';
             if (this.pauseIcon) this.pauseIcon.style.display = 'none';
             this.toggle.classList.remove('playing');
+            // Section player icons
+            if (this.sectionPlay) {
+                const secPlayIcon = this.sectionPlay.querySelector('.play-icon');
+                const secPauseIcon = this.sectionPlay.querySelector('.pause-icon');
+                if (secPlayIcon) secPlayIcon.style.display = 'inline';
+                if (secPauseIcon) secPauseIcon.style.display = 'none';
+            }
         }
 
         toggleMute() {
             this.isMuted = !this.isMuted;
             this.audio.muted = this.isMuted;
-            this.muteBtn.textContent = this.isMuted ? '🔇' : '🔊';
+            const muteText = this.isMuted ? '🔇' : '🔊';
+            this.muteBtn.textContent = muteText;
+            if (this.sectionMute) this.sectionMute.textContent = muteText;
         }
 
         updateProgress() {
@@ -182,11 +273,21 @@ const MusicPlayer = (() => {
                 const percent = (this.audio.currentTime / this.audio.duration) * 100;
                 this.progressFill.style.width = `${percent}%`;
                 this.currentTimeEl.textContent = this.formatTime(this.audio.currentTime);
+                // Update section progress
+                if (this.sectionProgressFill) {
+                    this.sectionProgressFill.style.width = `${percent}%`;
+                }
+                if (this.sectionCurrentTime) {
+                    this.sectionCurrentTime.textContent = this.formatTime(this.audio.currentTime);
+                }
             }
         }
 
         updateDuration() {
             this.durationEl.textContent = this.formatTime(this.audio.duration);
+            if (this.sectionDuration) {
+                this.sectionDuration.textContent = this.formatTime(this.audio.duration);
+            }
         }
 
         onTrackEnd() {

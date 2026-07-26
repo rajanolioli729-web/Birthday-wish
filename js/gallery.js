@@ -1,4 +1,5 @@
 /* ================================
+/* ================================
    GALLERY.JS — Photo Gallery & Timeline
    Happy Birthday Kalpana 🎉
    ================================
@@ -64,19 +65,27 @@ const Gallery = (() => {
             return 4;
         }
 
+        getGapSize() {
+            const w = window.innerWidth;
+            if (w < 425) return '8px';
+            if (w < 768) return '12px';
+            return '16px';
+        }
+
         render() {
             this.container.innerHTML = '';
             const cols = this.getColumnCount();
+            const gap = this.getGapSize();
             
             // Create flex container
-            this.container.style.cssText = 'display:flex;gap:16px;align-items:flex-start;';
+            this.container.style.cssText = `display:flex;gap:${gap};align-items:flex-start;width:100%;max-width:100%;`;
             
             const columns = [];
             const colHeights = new Array(cols).fill(0);
             
             for (let i = 0; i < cols; i++) {
                 const col = document.createElement('div');
-                col.style.cssText = 'flex:1;display:flex;flex-direction:column;gap:16px;';
+                col.style.cssText = `flex:1;display:flex;flex-direction:column;gap:${gap};min-width:0;`;
                 columns.push(col);
                 this.container.appendChild(col);
             }
@@ -86,17 +95,17 @@ const Gallery = (() => {
                 const shortestCol = colHeights.indexOf(Math.min(...colHeights));
                 
                 const item = document.createElement('div');
-                item.style.cssText = 'border-radius:16px;overflow:hidden;cursor:pointer;position:relative;background:linear-gradient(135deg,rgba(255,78,120,0.08),rgba(168,85,247,0.08));transition:transform 0.3s ease,box-shadow 0.3s ease;width:100%;';
+                item.style.cssText = 'border-radius:16px;overflow:hidden;cursor:pointer;position:relative;background:linear-gradient(135deg,rgba(255,78,120,0.08),rgba(168,85,247,0.08));transition:transform 0.3s ease,box-shadow 0.3s ease;width:100%;max-width:100%;';
 
                 const img = document.createElement('img');
                 img.src = image.src;
                 img.alt = image.alt;
                 img.loading = 'lazy';
-                img.style.cssText = 'width:100%;height:auto;display:block;transition:transform 0.5s ease;';
+                img.style.cssText = 'width:100%;height:auto;display:block;max-width:100%;transition:transform 0.5s ease;';
 
                 // On load, add height to column tracking
                 img.onload = () => {
-                    const h = img.naturalHeight / img.naturalWidth * 300; // estimate based on ~300px column width
+                    const h = img.naturalHeight / img.naturalWidth * 300;
                     colHeights[shortestCol] += h + 16;
                 };
 
@@ -114,19 +123,26 @@ const Gallery = (() => {
                 overlay.style.cssText = 'position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);opacity:0;transition:opacity 0.3s ease;display:flex;align-items:flex-end;padding:16px;pointer-events:none;';
                 overlay.innerHTML = `<span style="color:white;font-size:14px;font-weight:500;">${image.caption}</span>`;
 
-                // Hover
-                item.addEventListener('mouseenter', () => {
-                    overlay.style.opacity = '1';
-                    img.style.transform = 'scale(1.08)';
-                    item.style.transform = 'translateY(-3px)';
-                    item.style.boxShadow = '0 12px 40px rgba(0,0,0,0.2)';
-                });
-                item.addEventListener('mouseleave', () => {
-                    overlay.style.opacity = '0';
-                    img.style.transform = 'scale(1)';
-                    item.style.transform = 'translateY(0)';
-                    item.style.boxShadow = 'none';
-                });
+                // Hover (only on devices that support hover)
+                const isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+                if (!isTouchDevice) {
+                    item.addEventListener('mouseenter', () => {
+                        overlay.style.opacity = '1';
+                        img.style.transform = 'scale(1.08)';
+                        item.style.transform = 'translateY(-3px)';
+                        item.style.boxShadow = '0 12px 40px rgba(0,0,0,0.2)';
+                    });
+                    item.addEventListener('mouseleave', () => {
+                        overlay.style.opacity = '0';
+                        img.style.transform = 'scale(1)';
+                        item.style.transform = 'translateY(0)';
+                        item.style.boxShadow = 'none';
+                    });
+                } else {
+                    // On touch devices, show overlay by default
+                    overlay.style.opacity = '0.8';
+                    overlay.style.background = 'linear-gradient(to top,rgba(0,0,0,0.5),transparent)';
+                }
 
                 item.appendChild(img);
                 item.appendChild(overlay);

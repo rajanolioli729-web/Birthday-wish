@@ -1673,7 +1673,135 @@ html:not([data-theme="dark"]) .hero {
 }
 
 /* ================================
-   21. MUSIC PLAYER
+   20.5 MUSIC SECTION (in-page player)
+   ================================ */
+.music-section {
+    padding: var(--space-5xl) 0;
+}
+
+.music-section__player {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: var(--space-2xl);
+    text-align: center;
+}
+
+.music-section__info {
+    margin-bottom: var(--space-md);
+}
+
+.music-section__title {
+    display: block;
+    font-size: var(--font-size-lg);
+    color: var(--color-dark);
+    font-weight: 600;
+    font-family: var(--font-secondary);
+}
+
+[data-theme="dark"] .music-section__title {
+    color: var(--color-white);
+}
+
+.music-section__artist {
+    display: block;
+    font-size: var(--font-size-sm);
+    color: var(--color-dark-light);
+    opacity: 0.6;
+    margin-top: 4px;
+}
+
+.music-section__progress {
+    margin-bottom: var(--space-md);
+}
+
+.music-section__progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.music-section__progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-pink), var(--color-purple));
+    border-radius: 3px;
+    transition: width 0.1s linear;
+}
+
+.music-section__time {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-xs);
+    font-size: var(--font-size-xs);
+    color: var(--color-dark-light);
+    opacity: 0.6;
+}
+
+.music-section__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-md);
+}
+
+.music-section__btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--color-dark);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    background: transparent;
+    border: none;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+[data-theme="dark"] .music-section__btn {
+    color: var(--color-white);
+}
+
+.music-section__btn:hover {
+    background: rgba(255, 78, 120, 0.1);
+    transform: scale(1.1);
+}
+
+.music-section__btn--play {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, var(--color-pink), var(--color-purple));
+    color: var(--color-white) !important;
+    font-size: 1.3rem;
+    min-width: 56px;
+    min-height: 56px;
+}
+
+.music-section__btn--play:hover {
+    background: linear-gradient(135deg, var(--color-pink-dark), var(--color-purple-dark));
+    transform: scale(1.1);
+}
+
+.music-section__volume {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-section__volume-slider {
+    width: 100%;
+    max-width: 200px;
+}
+
+/* ================================
+   21. MUSIC PLAYER (floating)
    ================================ */
 .music-player {
     position: fixed;

@@ -12,7 +12,36 @@
    7. Small Phones (320px)
    8. Landscape Mode
    9. Print Styles
+   10. Safe Area Insets (iPhone notch)
    ================================ */
+
+/* ================================
+   BASE RESPONSIVE SETUP
+   ================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}
+
+img,
+video,
+canvas,
+svg {
+    max-width: 100%;
+    height: auto;
+}
 
 /* ================================
    1. 4K DISPLAYS (2560px+)
@@ -251,10 +280,25 @@
     .cake__layer--2 { width: 220px; }
     .cake__layer--3 { width: 200px; }
 
+    /* Music player - fix for mobile */
+    .music-player {
+        bottom: 16px;
+        left: 16px;
+        z-index: 99994;
+    }
+
+    .music-player__toggle {
+        width: 52px;
+        height: 52px;
+        font-size: 1.3rem;
+    }
+
     .music-player__controls {
         min-width: 240px;
         right: 0;
         left: auto;
+        bottom: 60px;
+        padding: var(--space-md);
     }
 
     .theme-toggle {
@@ -284,6 +328,25 @@
 
     .preloader__progress {
         width: 160px;
+    }
+
+    /* FAB fix for mobile */
+    .fab {
+        bottom: 16px;
+        right: calc(16px + 60px);
+    }
+
+    .fab__trigger {
+        width: 52px;
+        height: 52px;
+        font-size: 1.3rem;
+    }
+
+    .back-to-top {
+        bottom: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
     }
 }
 
@@ -343,9 +406,22 @@
         font-size: var(--font-size-base);
     }
 
+    /* Music player for 425px */
+    .music-player {
+        bottom: 12px;
+        left: 12px;
+    }
+
+    .music-player__toggle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
     .music-player__controls {
         min-width: 200px;
         padding: var(--space-md);
+        bottom: 56px;
     }
 
     .music-player__buttons {
@@ -363,6 +439,17 @@
         height: 38px;
     }
 
+    .fab {
+        bottom: 12px;
+        right: calc(12px + 56px);
+    }
+
+    .fab__trigger {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
     .fab__menu {
         right: 0;
     }
@@ -375,8 +462,8 @@
     .back-to-top {
         width: 40px;
         height: 40px;
-        bottom: var(--space-md);
-        right: var(--space-md);
+        bottom: 12px;
+        right: 12px;
     }
 
     .back-to-top svg {
@@ -457,24 +544,68 @@
         font-size: var(--font-size-lg);
     }
 
+    /* Music player for 375px */
+    .music-player {
+        bottom: 10px;
+        left: 10px;
+    }
+
     .music-player__toggle {
-        width: 48px;
-        height: 48px;
-        font-size: 1.2rem;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
     }
 
     .music-player__controls {
         min-width: 180px;
+        padding: 12px;
+        bottom: 52px;
     }
 
-    .fab__trigger {
-        width: 48px;
-        height: 48px;
-        font-size: 1.2rem;
+    .music-player__title {
+        font-size: var(--font-size-xs);
+    }
+
+    .music-player__artist {
+        font-size: 0.65rem;
+    }
+
+    .music-player__btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+
+    .music-player__btn--play {
+        width: 34px;
+        height: 34px;
+    }
+
+    .music-player__volume-slider {
+        max-width: 100px;
     }
 
     .fab {
-        right: calc(var(--space-md) + 48px);
+        bottom: 10px;
+        right: calc(10px + 52px);
+    }
+
+    .fab__trigger {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .fab__item-label {
+        display: none;
+    }
+
+    .footer__name {
+        font-size: var(--font-size-sm);
+    }
+
+    .footer__text {
+        font-size: var(--font-size-xs);
     }
 }
 
@@ -534,32 +665,56 @@
         font-size: var(--font-size-sm);
     }
 
+    /* Music player for 320px */
+    .music-player {
+        bottom: 8px;
+        left: 8px;
+    }
+
+    .music-player__toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
     .music-player__controls {
         min-width: 160px;
-        padding: var(--space-sm);
+        padding: 10px;
+        bottom: 48px;
     }
 
     .music-player__title {
-        font-size: var(--font-size-xs);
-    }
-
-    .music-player__artist {
         font-size: 0.65rem;
     }
 
+    .music-player__artist {
+        font-size: 0.6rem;
+    }
+
     .music-player__btn {
-        width: 28px;
-        height: 28px;
-        font-size: 0.7rem;
+        width: 26px;
+        height: 26px;
+        font-size: 0.65rem;
     }
 
     .music-player__btn--play {
-        width: 34px;
-        height: 34px;
+        width: 30px;
+        height: 30px;
     }
 
     .music-player__volume-slider {
-        max-width: 100px;
+        max-width: 80px;
+    }
+
+    .fab {
+        bottom: 8px;
+        right: calc(8px + 48px);
+    }
+
+    .fab__trigger {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
     }
 
     .fab__item-label {
@@ -615,6 +770,24 @@
 
     .cake {
         transform: scale(0.6);
+    }
+
+    /* Music player in landscape */
+    .music-player {
+        bottom: 8px;
+        left: 8px;
+    }
+
+    .music-player__toggle {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+    }
+
+    .music-player__controls {
+        min-width: 200px;
+        bottom: 48px;
+        padding: 12px;
     }
 }
 
@@ -707,5 +880,97 @@
 
     @page {
         margin: 2cm;
+    }
+}
+
+/* ================================
+   10. SAFE AREA INSETS (iPhone notch)
+   ================================ */
+@supports (padding: max(0px)) {
+    .music-player {
+        padding-left: max(16px, env(safe-area-inset-left));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .fab {
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .back-to-top {
+        padding-right: max(16px, env(safe-area-inset-right));
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .theme-toggle {
+        padding-top: max(16px, env(safe-area-inset-top));
+        padding-right: max(16px, env(safe-area-inset-right));
+    }
+
+    .hero__content {
+        padding-top: max(24px, env(safe-area-inset-top));
+    }
+
+    .footer {
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+}
+
+/* ================================
+   11. CONFETTI ANIMATION KEYFRAMES
+   ================================ */
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.confetti-piece {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    animation: confettiFall var(--confetti-duration, 3s) ease-in forwards;
+    animation-delay: var(--confetti-delay, 0s);
+}
+
+@keyframes fireworkBurst {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--particle-x, 50px), var(--particle-y, 50px)) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkleBurst {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--sparkle-x, 50px), var(--sparkle-y, 50px)) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    25% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(-3deg);
+    }
+    75% {
+        transform: translateY(-25px) rotate(4deg);
     }
 }
